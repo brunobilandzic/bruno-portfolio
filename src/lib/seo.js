@@ -20,12 +20,29 @@ export function alternatesFor(locale, slug) {
 }
 
 export function metadataFor(locale, project) {
-  const title = project
-    ? `${project.title} · ${copy[locale].projectTitle} | ${person.name}`
-    : `${person.name} | ${copy[locale].role}`;
-  const description = project ? project[locale].intro : copy[locale].intro;
-  const alternates = alternatesFor(locale, project?.slug);
-  const image = { url: '/social.png', width: 1200, height: 630, alt: copy[locale].socialAlt };
+  return pageMetadata(
+    locale,
+    project ? project[locale].seo : copy[locale].seo,
+    alternatesFor(locale, project?.slug),
+    project ? 'website' : 'profile',
+    project,
+  );
+}
+
+export function entryMetadata() {
+  return pageMetadata('hr', {
+    title: `${person.name} | Portfolio`,
+    description: 'Osobni portfolio Brune Bilandžića iz Splita. Projekti web aplikacija, obrazovanje i Pogon Studio na hrvatskom i engleskom.',
+  }, { ...alternatesFor('hr'), canonical: absolute('/') }, 'website');
+}
+
+function pageMetadata(locale, { title, description }, alternates, type, project) {
+  const image = {
+    url: absolute(project?.socialImage ?? '/social.png'),
+    width: 1200,
+    height: 630,
+    alt: (project?.socialImage && project.screenshots[0]?.alt[locale]) || copy[locale].socialAlt,
+  };
 
   return {
     title,
@@ -33,23 +50,11 @@ export function metadataFor(locale, project) {
     alternates,
     openGraph: {
       title, description, url: alternates.canonical, siteName: person.name,
-      type: 'website',
+      type,
       locale: locale === 'hr' ? 'hr_HR' : 'en_US',
       alternateLocale: [locale === 'hr' ? 'en_US' : 'hr_HR'],
       images: [image],
     },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
-  };
-}
-
-export function personSchema(locale) {
-  return {
-    '@type': 'Person',
-    '@id': absolute('/#bruno'),
-    name: person.name,
-    url: absolute(pathFor(locale)),
-    sameAs: [person.github],
-    jobTitle: copy[locale].role,
-    homeLocation: { '@type': 'Place', name: copy[locale].location },
   };
 }

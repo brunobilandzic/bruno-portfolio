@@ -1,10 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { copy, person } from '../content/site';
 
-export function Contact({ locale }) {
-  const t = copy[locale];
+export function Contact({ labels, email, github }) {
   const [status, setStatus] = useState('idle');
 
   async function submit(event) {
@@ -24,7 +22,7 @@ export function Contact({ locale }) {
 
     setStatus('sending');
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${person.email}`, {
+      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(fields),
@@ -49,37 +47,37 @@ export function Contact({ locale }) {
   return (
     <section id="contact" className="wrap section contact">
       <div>
-        <h2 id="contact-title">{t.contact}</h2>
-        <p>{t.contactIntro}</p>
+        <h2 id="contact-title">{labels.title}</h2>
+        <p>{labels.intro}</p>
         <address className="contact-links">
-          <a className="text-link" href={`mailto:${person.email}`}>{person.email}</a>
-          <a className="text-link" href={person.github}>GitHub</a>
+          <a className="text-link" href={`mailto:${email}`}>{email}</a>
+          <a className="text-link" href={github}>GitHub</a>
         </address>
       </div>
-      <form className="contact-form" action={`https://formsubmit.co/${person.email}`}
+      <form className="contact-form" action={`https://formsubmit.co/${email}`}
         method="post" onSubmit={submit} onInvalid={() => setStatus('invalid')}
         aria-labelledby="contact-title" aria-describedby="contact-privacy">
-        <input type="hidden" name="_subject" value={t.contactSubject} />
+        <input type="hidden" name="_subject" value={labels.subject} />
         <div className="contact-fields">
-          <label htmlFor="contact-name">{t.contactName}
+          <label htmlFor="contact-name">{labels.name}
             <input id="contact-name" type="text" name="name" autoComplete="name" maxLength={100} />
           </label>
-          <label htmlFor="contact-email">{t.contactEmail}
+          <label htmlFor="contact-email">{labels.email}
             <input id="contact-email" type="email" name="email" autoComplete="email" maxLength={254} required />
           </label>
         </div>
-        <label htmlFor="contact-message">{t.contactMessage}
+        <label htmlFor="contact-message">{labels.message}
           <textarea id="contact-message" name="message" rows={5} maxLength={5000} required
             aria-invalid={status === 'empty' || undefined} />
         </label>
         <div className="contact-submit">
           <button className="button button-primary" type="submit" disabled={status === 'sending'}>
-            {t.contactSubmit}
+            {labels.submit}
           </button>
-          <p className="contact-status" role="status">{t.contactStatus[status]}</p>
+          <p className="contact-status" role="status">{labels.status[status]}</p>
         </div>
-        <p id="contact-privacy">{t.contactPrivacy}{' '}
-          <a className="text-link" href="https://formsubmit.co/privacy.pdf">{t.contactPrivacyLink}</a>
+        <p id="contact-privacy">{labels.privacy}{' '}
+          <a className="text-link" href="https://formsubmit.co/privacy.pdf">{labels.privacyLink}</a>
         </p>
       </form>
     </section>

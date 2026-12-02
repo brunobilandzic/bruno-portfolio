@@ -25,14 +25,15 @@ For a LAN preview, set `DEV_ORIGIN_HOST` in `.env.development.local` to the exac
 | `src/components/` | Shared navigation, layout and project presentation |
 | `src/content/site.js` | Contact details, translations, certifications and selected work |
 | `src/content/projects.js` | Project copy, links, technology stacks and screenshots |
-| `src/lib/seo.js` | Canonicals, language alternates, social metadata and Person data |
+| `src/lib/seo.js` | Canonicals, language alternates and social metadata |
+| `src/lib/structured-data.js` | JSON-LD for the website, profile pages and project case studies |
 | `public/` | Local images, social preview and site icon |
 
 ## Update the content
 
-Edit both `en` and `hr` entries when changing localized content. Each project slug produces matching routes in both languages. To add screenshots, place optimized WebP files in `public/projects/` and add an entry to the project's `screenshots` array with `src`, `width`, `height` and `alt: { en, hr }`. The first screenshot appears on the homepage and all entries appear in the case study.
+Edit both `en` and `hr` entries, including their `seo` titles and descriptions, when changing localized content. Each project slug produces matching routes in both languages. To add screenshots, place optimized WebP files in `public/projects/` and add an entry to the project's `screenshots` array with `src`, `width`, `height` and `alt: { en, hr }`. Add `smallSrc` when a 720 px wide copy is available. The first screenshot appears on the homepage and all entries appear in the case study. Set `socialImage` to a 1200 × 630 image in `public/social/` for a project-specific sharing card.
 
-Certificate captions and image paths are stored in `src/content/site.js`. The gallery serves the images from `public/certificates/`. Project descriptions and implementation details draw from the supplied brief and the public [FVTracker](https://github.com/brunobilandzic/fvtracker), [SpomenarApp](https://github.com/brunobilandzic/spomenarapp), [Driving School](https://github.com/brunobilandzic/driving-school) and [Vegme](https://github.com/brunobilandzic/vegme) repositories.
+Certificate captions and image paths are stored in `src/content/site.js`. The gallery loads the smaller WebP `preview` from `public/certificates/` and links to the original `image`. Project descriptions and implementation details draw from the supplied brief and the public [FVTracker](https://github.com/brunobilandzic/fvtracker), [SpomenarApp](https://github.com/brunobilandzic/spomenarapp), [Driving School](https://github.com/brunobilandzic/driving-school) and [VegMe](https://github.com/brunobilandzic/vegme) repositories.
 
 ### Contact form
 

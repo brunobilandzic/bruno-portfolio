@@ -1,12 +1,12 @@
-import Image from 'next/image';
 import { CertificateGallery } from '../../../components/certificates';
 import { Header, Footer } from '../../../components/chrome';
 import { Contact } from '../../../components/contact';
 import { StructuredData } from '../../../components/document';
 import { ProjectCard, Tags } from '../../../components/project';
 import { projects } from '../../../content/projects';
-import { copy, pathFor, person, repositories, studioProjects, technologies } from '../../../content/site';
-import { metadataFor, personSchema } from '../../../lib/seo';
+import { certificates, copy, education, pathFor, person, repositories, studio, technologies } from '../../../content/site';
+import { metadataFor } from '../../../lib/seo';
+import { profileSchema } from '../../../lib/structured-data';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -16,20 +16,19 @@ export async function generateMetadata({ params }) {
 export default async function Home({ params }) {
   const { locale } = await params;
   const t = copy[locale];
-  const education = [
-    { school: 'OSS Kopilica Split', degree: t.master, project: projects[0] },
-    { school: locale === 'hr' ? 'FESB, Sveučilište u Splitu' : 'FESB, University of Split',
-      degree: t.undergraduate, project: projects[1] },
+  const studies = [
+    { school: education.master[locale], degree: t.master, project: projects[0] },
+    { school: education.undergraduate[locale], degree: t.undergraduate, project: projects[1] },
   ];
   return (
     <>
       <Header locale={locale} />
-      <StructuredData data={personSchema(locale)} />
+      <StructuredData data={profileSchema(locale)} />
       <main id="main" tabIndex={-1}>
         <section className="hero wrap">
           <div className="hero-copy">
             <p className="kicker location"><span aria-hidden="true" />{t.location}</p>
-            <h1>Bruno<br /><span>Bilandžić</span></h1>
+            <h1>Bruno<br /> <span>Bilandžić</span></h1>
             <p className="role">{t.role}</p>
             <p className="intro">{t.intro}</p>
             <div className="actions">
@@ -76,7 +75,7 @@ export default async function Home({ params }) {
             <div>
               <h2 className="section-title">{t.education}</h2>
               <ul className="education-list" role="list">
-                {education.map(({ school, degree, project }) => (
+                {studies.map(({ school, degree, project }) => (
                   <li key={school}>
                     <p className="kicker">{degree}</p>
                     <h3>{school}</h3>
@@ -85,7 +84,7 @@ export default async function Home({ params }) {
                 ))}
               </ul>
             </div>
-            <CertificateGallery locale={locale} />
+            <CertificateGallery certificates={certificates} labels={t.certificateGallery} />
           </div>
           <div className="toolkit">
             <div><h2 className="section-title">{t.toolkit}</h2><p>{t.workflow}</p></div>
@@ -95,16 +94,17 @@ export default async function Home({ params }) {
         <section id="studio" className="wrap section">
           <div className="studio-panel">
             <div>
-              <h2 className="studio-title"><strong>POGON</strong> Studio</h2>
+              <h2 className="studio-title"><a href={studio.url}><strong>POGON</strong> Studio</a></h2>
               <p>{t.studio}</p>
             </div>
             <div className="studio-projects">
               <h3 className="kicker">{t.studioWork}</h3>
               <ul className="studio-list" role="list">
-                {studioProjects.map(({ title, url, image }) => (
+                {studio.projects.map(({ title, url, image }) => (
                   <li key={title}>
                     <a className="text-link studio-link" href={url}>
-                      <Image src={image} alt="" width={1280} height={800} />
+                      {/* eslint-disable-next-line @next/next/no-img-element -- A pre-sized thumbnail for the static export. */}
+                      <img src={image} alt="" width={264} height={165} loading="lazy" decoding="async" />
                       <span>{title}</span>
                     </a>
                   </li>
@@ -113,7 +113,7 @@ export default async function Home({ params }) {
             </div>
           </div>
         </section>
-        <Contact locale={locale} />
+        <Contact labels={t.contact} email={person.email} github={person.github} />
       </main>
       <Footer locale={locale} />
     </>

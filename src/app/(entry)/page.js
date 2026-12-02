@@ -1,23 +1,15 @@
 import { Mark } from '../../components/chrome';
+import { StructuredData } from '../../components/document';
 import { copy, person } from '../../content/site';
-import { absolute, metadataFor } from '../../lib/seo';
+import { entryMetadata } from '../../lib/seo';
+import { websiteSchema } from '../../lib/structured-data';
 
-const localized = metadataFor('hr');
-const canonical = absolute('/');
-const description = 'Osobni portfolio Brune Bilandžića, softverskog inženjera i web programera iz Splita. Dostupan na hrvatskom i engleskom.';
-
-export const metadata = {
-  ...localized,
-  title: person.name,
-  description,
-  alternates: { ...localized.alternates, canonical },
-  openGraph: { ...localized.openGraph, title: person.name, description, url: canonical },
-  twitter: { ...localized.twitter, title: person.name, description },
-};
+export const metadata = entryMetadata();
 
 export default function Entry() {
   return (
     <main className="wrap entry">
+      <StructuredData data={websiteSchema()} />
       <Mark />
       <h1>{person.name}</h1>
       <p>{copy.hr.role}</p>

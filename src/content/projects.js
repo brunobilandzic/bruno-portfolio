@@ -4,11 +4,13 @@ export const projects = [
   {
     slug: 'fvtracker',
     title: 'FVTracker',
+    socialImage: '/social/fvtracker.jpg',
     github: `${person.github}/fvtracker`,
     demo: 'https://fvtracker-demo.vercel.app/',
     technologies: ['JavaScript', 'Next.js', 'React', 'MongoDB', 'Mongoose'],
     screenshots: [{
       src: '/projects/fvtracker-demo.webp',
+      smallSrc: '/projects/fvtracker-demo-720.webp',
       width: 1440,
       height: 830,
       alt: {
@@ -19,16 +21,26 @@ export const projects = [
     en: {
       category: 'Master’s thesis · OSS Kopilica Split',
       intro: 'An application for managing business processes in fruit and vegetable production.',
+      seo: {
+        title: 'FVTracker | Fruit and Vegetable Production Software',
+        description: 'Explore FVTracker, my master’s thesis built with Next.js, React and MongoDB to manage fruit and vegetable cultivation, production and warehousing.',
+      },
       context: 'FVTracker was developed as my master’s thesis at OSS Kopilica Split.',
       problem: 'Fruit and vegetable producers need to manage work across several stages, from cultivation and production to warehouse operations.',
+      contribution: 'I built the web interface, role-based management workflows and data models. The repository includes dedicated screens for managers and their operational tasks.',
       features: ['Cultivation and production workflows', 'Warehouse operations and procurement', 'Employment and sales'],
       implementation: 'FVTracker uses Next.js and React for the web application and Mongoose to work with MongoDB. The public demo uses a dedicated read-only database seeded with synthetic data.',
     },
     hr: {
       category: 'Diplomski rad · OSS Kopilica Split',
       intro: 'Aplikacija za upravljanje poslovnim procesima u proizvodnji voća i povrća.',
+      seo: {
+        title: 'FVTracker | Aplikacija za proizvodnju voća i povrća',
+        description: 'FVTracker je moj diplomski rad u Next.js-u, Reactu i MongoDB-u za upravljanje uzgojem, proizvodnjom i skladištenjem voća i povrća.',
+      },
       context: 'FVTracker je nastao kao moj diplomski rad na OSS-u Kopilica u Splitu.',
       problem: 'Proizvođači voća i povrća trebaju upravljati poslovima u više faza, od uzgoja i proizvodnje do skladišnog poslovanja.',
+      contribution: 'Izradio sam web sučelje, tijekove rada prema korisničkim ulogama i modele podataka. Repozitorij uključuje zasebne prikaze za menadžere i njihove operativne zadatke.',
       features: ['Procesi uzgoja i proizvodnje', 'Skladišno poslovanje i nabava', 'Zapošljavanje i prodaja'],
       implementation: 'Web aplikacija koristi Next.js i React, a s bazom MongoDB radi putem biblioteke Mongoose. Javni demo koristi zasebnu bazu sa sintetičkim podacima i pristupom samo za čitanje.',
     },
@@ -36,11 +48,13 @@ export const projects = [
   {
     slug: 'spomenarapp',
     title: 'SpomenarApp',
+    socialImage: '/social/spomenarapp.jpg',
     github: `${person.github}/spomenarapp`,
     demo: 'https://spomenar-public-demo.onrender.com/',
     technologies: ['JavaScript', 'React', 'Express', 'MongoDB', 'Mongoose'],
     screenshots: [{
       src: '/projects/spomenarapp-demo.webp',
+      smallSrc: '/projects/spomenarapp-demo-720.webp',
       width: 1440,
       height: 830,
       alt: {
@@ -51,18 +65,28 @@ export const projects = [
     en: {
       category: 'Undergraduate thesis · FESB',
       intro: 'A web application for creating, answering and managing collections of questions.',
+      seo: {
+        title: 'SpomenarApp | Create and Answer Question Collections',
+        description: 'SpomenarApp brings the traditional spomenar online. See how I built question collections and answers for my undergraduate thesis with React and Express.',
+      },
       demoDescription: 'Explore a sample spomenar, answer its questions or create your own collection. Drafts are saved in your browser and you can try everything without an account.',
       context: 'SpomenarApp was developed as my final undergraduate thesis at FESB, University of Split.',
       problem: 'The project gives users a place to organize questions into collections and answer collections shared by other users.',
+      contribution: 'I built the React interface and Express API for creating collections, browsing them and saving answers.',
       features: ['Create and manage question collections', 'Browse collections created by other users', 'Answer questions within a collection'],
       implementation: 'The repository has a separate React frontend and Express backend. The backend connects to MongoDB through Mongoose, and the development script starts both parts together.',
     },
     hr: {
       category: 'Završni rad · FESB',
       intro: 'Web aplikacija za izradu i upravljanje zbirkama pitanja te odgovaranje na pitanja.',
+      seo: {
+        title: 'SpomenarApp | Digitalni spomenar u Reactu',
+        description: 'SpomenarApp je moj završni rad na FESB-u. U aplikaciji izrađenoj u Reactu i Expressu možeš sastaviti, pregledavati i ispunjavati zbirke pitanja.',
+      },
       demoDescription: 'Pregledaj ogledni spomenar, odgovori na pitanja ili sastavi vlastitu zbirku. Skice se spremaju u pregledniku, a za isprobavanje ne trebaš račun.',
       context: 'SpomenarApp je nastao kao moj završni rad na FESB-u Sveučilišta u Splitu.',
       problem: 'Projekt korisnicima omogućuje organiziranje pitanja u zbirke i odgovaranje na pitanja iz zbirki drugih korisnika.',
+      contribution: 'Izradio sam React sučelje i Express API za sastavljanje i pregled zbirki te spremanje odgovora.',
       features: ['Izrada zbirki pitanja i upravljanje njima', 'Pregled zbirki drugih korisnika', 'Odgovaranje na pitanja iz zbirki'],
       implementation: 'Repozitorij sadrži odvojeno React sučelje i Express pozadinski dio. Pozadinski se dio povezuje s bazom MongoDB putem biblioteke Mongoose, a razvojna skripta pokreće oba dijela zajedno.',
     },
@@ -70,31 +94,45 @@ export const projects = [
   {
     slug: 'vegme',
     title: 'VegMe',
+    socialImage: '/social/vegme.jpg',
     github: `${person.github}/vegme`,
     demo: 'https://vegme-demo.vercel.app/',
     technologies: ['JavaScript', 'React', 'Node.js', 'MongoDB'],
     screenshots: [{
       src: '/projects/vegme-demo.webp',
+      smallSrc: '/projects/vegme-demo-720.webp',
       width: 1440,
       height: 830,
       alt: {
         en: 'VegMe demo homepage with a photo of a meal and a link to browse the catalog.',
-        hr: 'Naslovnica VegMe demoa s fotografijom jela i poveznicom na katalog.',
+        hr: 'Naslovnica demonstracijske verzije VegMea s fotografijom jela i poveznicom na katalog.',
       },
     }],
     en: {
       category: 'Web application',
       intro: 'A web application where cooks list meals and users subscribe on a weekly basis.',
+      seo: {
+        title: 'VegMe | Weekly Meal Ordering Web App',
+        description: 'Explore VegMe, a React and Node.js web app for weekly meal ordering. Try the sample menu, cook profiles and cart in the public demo.',
+      },
       demoDescription: 'Browse sample meals and cook profiles, add dishes to the cart and simulate an order without creating an account.',
+      problem: 'Cooks need a way to publish their menus for the week, while customers need to browse available meals and manage orders in one place.',
+      contribution: 'I implemented features for meal listings, offers and orders, with separate interfaces for customers, cooks and administrators.',
       features: ['Browse meals and manage weekly orders', 'Create and manage meal listings as a cook', 'Manage users and roles as an administrator'],
-      implementation: 'Vegme has a React frontend and a separate Node.js backend that uses MongoDB.',
+      implementation: 'VegMe has a React frontend and a separate Node.js backend that uses MongoDB.',
     },
     hr: {
       category: 'Web aplikacija',
       intro: 'Web aplikacija u kojoj kuhari objavljuju ponudu jela, a korisnici se pretplaćuju na tjednoj razini.',
+      seo: {
+        title: 'VegMe | Web aplikacija za tjedno naručivanje jela',
+        description: 'VegMe je aplikacija za tjedno naručivanje jela izrađena u Reactu i Node.js-u. Pregledaj ogledni jelovnik i profile kuhara te isprobaj košaricu.',
+      },
       demoDescription: 'Pregledaj oglednu ponudu jela i profile kuhara, dodaj jela u košaricu i isprobaj naručivanje bez otvaranja računa.',
+      problem: 'Kuharima treba način za objavu tjednih jelovnika, a kupcima jedno mjesto za pregled ponude i upravljanje narudžbama.',
+      contribution: 'Implementirao sam funkcionalnosti za objavu jela, ponude i narudžbe te zasebna sučelja za korisnike, kuhare i administratore.',
       features: ['Pregled ponude jela i upravljanje tjednim narudžbama', 'Objava i uređivanje ponude jela u ulozi kuhara', 'Upravljanje korisnicima i ulogama u ulozi administratora'],
-      implementation: 'Vegme ima korisničko sučelje u Reactu i odvojeni pozadinski dio na Node.js-u koji koristi MongoDB.',
+      implementation: 'VegMe ima korisničko sučelje u Reactu i odvojeni pozadinski dio na Node.js-u koji koristi MongoDB.',
     },
   },
 ];

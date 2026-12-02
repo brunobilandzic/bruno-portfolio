@@ -1,10 +1,11 @@
-import { absolute, hasSiteUrl } from '../lib/seo';
+import { absolute, isIndexable } from '../lib/seo';
 
 export const dynamic = 'force-static';
 
 export default function robots() {
   return {
+    // Let crawlers fetch the noindex meta tag on non-production pages.
     rules: { userAgent: '*', allow: '/' },
-    ...(hasSiteUrl && { sitemap: absolute('/sitemap.xml') }),
+    ...(isIndexable && { sitemap: absolute('/sitemap.xml') }),
   };
 }

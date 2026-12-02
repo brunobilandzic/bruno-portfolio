@@ -38,11 +38,17 @@ Certificate captions and image paths are stored in `src/content/site.js`. The ga
 
 Both language versions send inquiries to `person.email` through FormSubmit. The visitor's email is used as the reply-to address. After deployment, submit a test inquiry from the public site and confirm the activation email in Outlook. Then send a second inquiry and verify delivery and reply-to. With JavaScript, the form shows submission status inline. Changing the recipient requires activating the form for the new inbox. [FormSubmit setup](https://formsubmit.co/)
 
+## Production indexing and domains
+
+The production origin for metadata and the sitemap is `https://brunobilandzic.from.hr/`. Vercel builds for the Production environment enable indexing when **Automatically expose System Environment Variables** is enabled. If system variables are disabled, set `SITE_INDEXABLE=true` in the Production environment only. Preview and development pages emit `noindex, nofollow`. A plain local `npm run build` also emits `noindex, nofollow`. To verify production output locally, run the build once with `SITE_INDEXABLE=true` in the shell environment.
+
+In **Vercel → Project → Settings → Domains**, connect `brunobilandzic.from.hr` directly to Production. Set the `www.brunobilandzic.from.hr` alias and any public production `*.vercel.app` project alias to redirect permanently (308) to `brunobilandzic.from.hr`, preserving the path. Vercel manages these host redirects because the portfolio is a static export. See [Vercel domain redirects](https://vercel.com/docs/domains/working-with-domains/deploying-and-redirecting).
+
 ## Deploy to Cloudflare Pages
 
 1. Push the project source and lockfile to a Git repository and import it in **Workers & Pages → Create application → Pages**.
 2. Choose **Next.js (Static HTML Export)** and set the build command to `npm run build` and the build output directory to `out`.
-3. Set `NODE_VERSION` to `24` and set `SITE_URL` to the public origin, such as `https://your-project.pages.dev`. For local production checks, copy `.env.example` to `.env.local` and edit the origin. Builds without `SITE_URL` use localhost metadata, mark pages as noindex and emit an empty sitemap.
-4. Deploy. When you attach a custom domain, update `SITE_URL` and rebuild to regenerate canonicals, hreflang, Open Graph URLs and the sitemap.
+3. Set `NODE_VERSION` to `24` and add `SITE_INDEXABLE=true` to the Production build environment only.
+4. Attach `brunobilandzic.from.hr` as the production domain.
 
-For a Direct Upload project, build locally with the intended `SITE_URL` and upload `out/` as the site files. See the [Cloudflare Pages static export guide](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/).
+For a Direct Upload project, build with `SITE_INDEXABLE=true` when preparing the production export and upload `out/` as the site files. See the [Cloudflare Pages static export guide](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/).

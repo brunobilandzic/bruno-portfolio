@@ -1,16 +1,17 @@
 import { Mark } from '../../components/chrome';
 import { copy, person } from '../../content/site';
-import { alternatesFor, metadataFor } from '../../lib/seo';
+import { absolute, metadataFor } from '../../lib/seo';
 
 const localized = metadataFor('hr');
+const canonical = absolute('/');
 const description = 'Osobni portfolio Brune Bilandžića, softverskog inženjera i web programera iz Splita. Dostupan na hrvatskom i engleskom.';
 
 export const metadata = {
   ...localized,
   title: person.name,
   description,
-  alternates: { ...alternatesFor('hr'), canonical: '/' },
-  openGraph: { ...localized.openGraph, title: person.name, description, url: '/' },
+  alternates: { ...localized.alternates, canonical },
+  openGraph: { ...localized.openGraph, title: person.name, description, url: canonical },
   twitter: { ...localized.twitter, title: person.name, description },
 };
 

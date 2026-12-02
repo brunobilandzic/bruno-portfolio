@@ -1,15 +1,20 @@
 import { copy, locales, pathFor, person } from '../content/site';
 
-export const siteUrl = new URL(process.env.SITE_URL || 'http://localhost:3000');
-export const hasSiteUrl = Boolean(process.env.SITE_URL);
+export const siteUrl = new URL('https://brunobilandzic.from.hr/');
+
+const vercelEnvironment = process.env.VERCEL_TARGET_ENV || process.env.VERCEL_ENV;
+export const isIndexable = process.env.NODE_ENV === 'production' && (vercelEnvironment
+  ? vercelEnvironment === 'production'
+  : process.env.SITE_INDEXABLE === 'true');
+
 export const absolute = (path) => new URL(path, siteUrl).href;
 
 export function alternatesFor(locale, slug) {
   return {
-    canonical: pathFor(locale, slug),
+    canonical: absolute(pathFor(locale, slug)),
     languages: {
-      ...Object.fromEntries(locales.map((lang) => [lang, pathFor(lang, slug)])),
-      'x-default': slug ? pathFor('hr', slug) : '/',
+      ...Object.fromEntries(locales.map((lang) => [lang, absolute(pathFor(lang, slug))])),
+      'x-default': absolute(slug ? pathFor('hr', slug) : '/'),
     },
   };
 }

@@ -1,13 +1,13 @@
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import { DocumentLanguage } from './document-language';
-import { hasSiteUrl, siteUrl } from '../lib/seo';
+import { isIndexable, siteUrl } from '../lib/seo';
 import '../app/globals.css';
 
 export const sharedMetadata = {
   metadataBase: siteUrl,
   icons: { icon: '/icon.png' },
-  robots: { index: hasSiteUrl, follow: hasSiteUrl },
+  robots: { index: isIndexable, follow: isIndexable },
   // Keep automatic translation from rewriting the document before hydration.
   other: { google: 'notranslate' },
 };

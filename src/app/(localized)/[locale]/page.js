@@ -31,6 +31,7 @@ export default async function Home({ params }) {
             <h1>Bruno<br /> <span>Bilandžić</span></h1>
             <p className="role">{t.role}</p>
             <p className="intro">{t.intro}</p>
+            <p className="identity">{t.identity}</p>
             <div className="actions">
               <a className="button button-primary" href="#work">{t.explore}</a>
               <a className="button" href="#contact">{t.contactCta}</a>

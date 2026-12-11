@@ -47,7 +47,7 @@ export default async function Home({ params }) {
               <source
                 type="image/webp"
                 srcSet={`/portrait/bruno-portfolio-336.webp 336w, /portrait/bruno-portfolio-576.webp 576w, ${portrait} 768w`}
-                sizes="(max-width: 49rem) min(calc(74vw - 1.48rem), 17rem), clamp(15rem, 25vw, 21rem)"
+                sizes="(max-width: 49rem) min(66vw, 17rem), clamp(15rem, 25vw, 21rem)"
               />
               <Image src={portrait} alt={t.portraitAlt} width={768} height={1376} loading="eager" />
             </picture>

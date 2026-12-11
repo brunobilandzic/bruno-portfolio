@@ -77,6 +77,7 @@ export const copy = {
   en: {
     role: 'Software Engineer & Web Developer',
     location: 'Split, Croatia',
+    portraitAlt: 'Portrait of Bruno Bilandžić',
     intro: 'I’m a software developer based in Split, Croatia, with a master’s degree in computing. I build full-stack web applications with React and Next.js.',
     identity: 'I’m vegan and I want to share that philosophy with others.',
     seo: {
@@ -142,6 +143,7 @@ export const copy = {
   hr: {
     role: 'Softverski inženjer i web programer',
     location: 'Split, Hrvatska',
+    portraitAlt: 'Portret Brune Bilandžića',
     intro: 'Magistar sam računarstva iz Splita. Bavim se full-stack razvojem web aplikacija u Reactu i Next.js-u, od korisničkog sučelja do baze podataka.',
     identity: 'Vegan sam i želim drugima približiti vegansku filozofiju.',
     seo: {

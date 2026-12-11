@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { CertificateGallery } from '../../../components/certificates';
 import { Header, Footer } from '../../../components/chrome';
 import { Contact } from '../../../components/contact';
@@ -7,6 +8,8 @@ import { projects } from '../../../content/projects';
 import { certificates, copy, education, pathFor, person, repositories, studio, technologies } from '../../../content/site';
 import { metadataFor } from '../../../lib/seo';
 import { profileSchema } from '../../../lib/structured-data';
+
+const portrait = '/portrait/bruno-portfolio.webp';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -37,17 +40,17 @@ export default async function Home({ params }) {
               <a className="button" href="#contact">{t.contactCta}</a>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-grid" />
-            <div className="art-orbit art-orbit-outer" />
-            <div className="art-orbit art-orbit-inner" />
-            <div className="art-axis art-axis-x" />
-            <div className="art-axis art-axis-y" />
-            <div className="art-core"><span>B<span>.</span></span></div>
-            <span className="art-node art-node-one" />
-            <span className="art-node art-node-two" />
-            <span className="art-cross art-cross-one">+</span>
-            <span className="art-cross art-cross-two">+</span>
+          <div className="hero-portrait">
+            <div className="hero-portrait-details" aria-hidden="true" />
+            <picture>
+              {/* Serve pre-sized WebPs with the existing static export. */}
+              <source
+                type="image/webp"
+                srcSet={`/portrait/bruno-portfolio-336.webp 336w, /portrait/bruno-portfolio-576.webp 576w, ${portrait} 768w`}
+                sizes="(max-width: 49rem) min(calc(74vw - 1.48rem), 17rem), clamp(15rem, 25vw, 21rem)"
+              />
+              <Image src={portrait} alt={t.portraitAlt} width={768} height={1376} loading="eager" />
+            </picture>
           </div>
         </section>
         <section id="work" className="wrap section">

@@ -105,13 +105,10 @@ export default async function Home({ params }) {
             <div className="studio-projects">
               <h3 className="kicker">{t.studioWork}</h3>
               <ul className="studio-list" role="list">
-                {studio.projects.map(({ title, alternateName, url, image, cover, mobileCover, imageAlt }) => (
+                {studio.projects.map(({ title, url, image, cover, mobileCover, imageAlt }) => (
                   <li key={url}>
                     <a className="studio-link" href={url}>
-                      <span className="studio-link-label">
-                        <span className="studio-link-title">{title[locale]}</span>
-                        {alternateName && <span className="mono">({alternateName})</span>}
-                      </span>
+                      <span className="studio-link-label studio-link-title">{title[locale]}</span>
                       <picture>
                         <source media="(max-width: 34rem)" srcSet={mobileCover}
                           {...studioPreviewSizes.mobile} />

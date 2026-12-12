@@ -22,11 +22,10 @@ export const studio = {
     },
     {
       title: { hr: 'Instrukcije iz fizike', en: 'Physics Tutoring' },
-      alternateName: 'Jana Fizika',
       url: 'https://instrukcije-iz-fizike.vercel.app/',
-      image: '/studio/jana-fizika.webp',
-      cover: '/studio/jana-fizika-cover.webp',
-      mobileCover: '/studio/jana-fizika-mobile.webp',
+      image: '/studio/instrukcije-iz-fizike.webp',
+      cover: '/studio/instrukcije-iz-fizike-cover.webp',
+      mobileCover: '/studio/instrukcije-iz-fizike-mobile.webp',
       imageAlt: {
         hr: 'Naslovnica za osnovnu i srednju školu s interaktivnim prikazom gravitacijske sile.',
         en: 'Homepage for primary and secondary school tutoring with an interactive gravity calculator.',

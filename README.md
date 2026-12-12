@@ -37,7 +37,7 @@ Certificate captions and image paths are stored in `src/content/site.js`. The ga
 
 ### Refresh Pogon Studio previews
 
-Run `npm run studio:refresh` after publishing updates to Pogon Studio, Vučna služba Deva or Physics Tutoring (Jana Fizika). It captures the current public homepages in headless Chrome and updates the WebPs in `public/studio/`. Deva and Physics Tutoring get desktop images at 480 and 960 px wide and a separate mobile capture from a 390 × 844 touch viewport. The command uses Playwright and Sharp from the existing sibling checkout `../pogon-studio`. Set `POGON_STUDIO_DIR` if that checkout lives elsewhere, or `STUDIO_CHROMIUM_CHANNEL` to use an installed Chromium channel such as `msedge`.
+Run `npm run studio:refresh` after publishing updates to Pogon Studio, Vučna služba Deva or Physics Tutoring. It captures the current public homepages in headless Chrome and updates the WebPs in `public/studio/`. Deva and Physics Tutoring get desktop images at 480 and 960 px wide and a separate mobile capture from a 390 × 844 touch viewport. The command uses Playwright and Sharp from the existing sibling checkout `../pogon-studio`. Set `POGON_STUDIO_DIR` if that checkout lives elsewhere, or `STUDIO_CHROMIUM_CHANNEL` to use an installed Chromium channel such as `msedge`.
 
 Review the changed images before committing them. If a capture fails, the command keeps that project's last saved previews, reports the error and continues with the remaining sites. The static build uses the saved files and works offline.
 

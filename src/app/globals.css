@@ -142,7 +142,7 @@ p { color: var(--muted); line-height: 1.65; }
 .lined-list li:last-child { border-bottom: 1px solid var(--line); }
 .lined-list p { font-size: .875rem; margin-top: .2rem; }
 .mono { font: .8125rem/1.5 var(--font-mono); color: var(--muted); }
-.about-grid, .toolkit, .studio-panel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 6vw, 5rem); }
+.about-grid, .toolkit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 6vw, 5rem); }
 .education-list { display: grid; gap: .9rem; }
 .education-list li { padding: .65rem 0 .75rem 1rem; border-left: 1px solid var(--control-line); }
 .education-list h3 { margin: .3rem 0 .45rem; }
@@ -158,15 +158,21 @@ p { color: var(--muted); line-height: 1.65; }
 .toolkit .section-title { margin-bottom: .65rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .6rem; }
 .tags li { background: var(--surface); border: 1px solid var(--edge); border-radius: .4rem; color: var(--ink); padding: .6rem .8rem; font: .875rem/1.4 var(--font-mono); }
-.studio-panel { align-items: center; background: linear-gradient(120deg, var(--surface-raised), var(--surface)); border: 1px solid var(--edge); border-radius: .85rem; padding: clamp(1.5rem, 5vw, 4rem); }
+.studio-panel { background: linear-gradient(120deg, var(--surface-raised), var(--surface)); border: 1px solid var(--edge); border-radius: .85rem; padding: clamp(1.5rem, 5vw, 4rem); }
+.studio-panel p { max-width: 58ch; }
 .studio-title { letter-spacing: -.065em; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.1; margin-bottom: .85rem; }
 .studio-title strong { color: var(--accent-hover); font-weight: 750; }
 .studio-title a:hover { text-decoration: underline; }
+.studio-projects { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .studio-projects .kicker { margin-bottom: .65rem; }
-.studio-list li { border-top: 1px solid var(--edge); }
-.studio-list li:last-child { border-bottom: 1px solid var(--edge); }
-.studio-link { display: flex; align-items: center; gap: .9rem; padding: .65rem 0; }
-.studio-link img { width: 5.5rem; height: auto; border: 1px solid var(--edge); border-radius: .3rem; }
+.studio-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.studio-link { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--edge); border-radius: .6rem; background: var(--surface); }
+.studio-link:hover { border-color: var(--accent); }
+.studio-link-label { display: flex; flex: 1; align-items: baseline; flex-wrap: wrap; gap: .15rem .65rem; padding: .8rem 1rem; }
+.studio-link-title { color: var(--link); font-weight: 620; }
+.studio-link:hover .studio-link-title { text-decoration: underline; text-underline-offset: .24em; }
+.studio-link picture { display: block; border-top: 1px solid var(--edge); }
+.studio-link img { display: block; width: 100%; height: auto; }
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.75rem, 6vw, 5rem); align-items: start; }
 .contact h2 { font-size: clamp(2.8rem, 7vw, 5.8rem); margin-bottom: .9rem; }
 .contact-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-top: 1rem; font-style: normal; overflow-wrap: anywhere; }
@@ -210,19 +216,20 @@ p { color: var(--muted); line-height: 1.65; }
   .hero h1 { font-size: clamp(3.95rem, 12.8vw, 6.8rem); }
   .hero-portrait { --portrait-width: min(66vw, 17rem); width: min(100%, 32rem); justify-self: center; }
   .card-fvtracker { display: flex; }
-  .about-grid, .toolkit, .studio-panel, .contact { grid-template-columns: minmax(0, 1fr); }
+  .about-grid, .toolkit, .contact { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 34rem) {
   .wrap { width: calc(100% - clamp(1rem, 8vw, 2rem)); }
-  .project-grid, .case-details, .contact-fields { grid-template-columns: minmax(0, 1fr); }
+  .project-grid, .case-details, .contact-fields, .studio-list { grid-template-columns: minmax(0, 1fr); }
+  .studio-list { width: min(100%, 24.5rem); margin-inline: auto; }
   .hero h1 { font-size: clamp(1.75rem, 13.8vw, 4.85rem); }
 }
 
 @media (max-width: 19rem) {
   .main-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero .actions .button { width: 100%; }
-  .lined-list li, .studio-link { flex-wrap: wrap; }
+  .lined-list li { flex-wrap: wrap; }
   .studio-panel, .project-copy { padding: clamp(.75rem, 6vw, 1.5rem); }
   .certificate-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .certificate-controls .mono { grid-row: 2; grid-column: 1 / -1; justify-self: center; }

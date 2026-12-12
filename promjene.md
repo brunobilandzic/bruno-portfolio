@@ -38,3 +38,27 @@ refresh studio project previews
 ```text
 clarify studio refresh status
 ```
+
+## 2026-12-12 — Responzivne snimke projekata Pogon Studija
+
+- Odjeljak Studio prikazuje veće snimke stvarnih naslovnica Vučne službe Deva i Instrukcija iz fizike. Kartice su u dva stupca na širem zaslonu, a u jednom stupcu na uskom. Naslov i snimka vode na isti javni projekt.
+- Na uskim zaslonima element `picture` odabire posebnu snimku mobilnog sučelja. Deva prikazuje mobilnu navigaciju, gumbe za poziv i WhatsApp te vozilo za vuču. Fizika prikazuje mobilnu navigaciju, okomito složene akcije i početak kalkulatora gravitacije. Snimke imaju opise na hrvatskom i engleskom.
+- „Jana Fizika” prikazuje se kao drugi naziv Instrukcija iz fizike i engleskog naziva „Physics Tutoring”, na istoj kartici.
+- `npm run studio:refresh` za oba projekta generira desktop slike širine 480 i 960 px te mobilnu sliku širine 780 px snimljenu pri 390 × 844 CSS piksela s emuliranim dodirom. Upute su ažurirane u `README.md`.
+- Lint i produkcijski statički build prošli su. Chrome je u hrvatskom i engleskom izvozu pri širinama od 144 do 1440 px potvrdio odabir odgovarajuće snimke, omjer i raspored kartica, poveznice i naziv „Jana Fizika”. Prikaz je provjeren s isključenim JavaScriptom i bez vodoravnog prelijevanja.
+
+**Poruka za commit**
+
+```text
+show responsive studio screenshots
+```
+
+## 2026-12-12 — Engleski naziv kartice Vučne službe Deva
+
+- Engleska kartica u odjeljku Studio koristi naziv „Deva Towing Service”. Hrvatska kartica koristi „Vučna služba Deva”.
+
+**Poruka za commit**
+
+```text
+translate deva project title
+```

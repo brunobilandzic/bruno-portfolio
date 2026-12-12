@@ -6,6 +6,7 @@ import { StructuredData } from '../../../components/document';
 import { ProjectCard, Tags } from '../../../components/project';
 import { projects } from '../../../content/projects';
 import { certificates, copy, education, pathFor, person, repositories, studio, technologies } from '../../../content/site';
+import { studioPreviewSizes } from '../../../content/studio.mjs';
 import { metadataFor } from '../../../lib/seo';
 import { profileSchema } from '../../../lib/structured-data';
 
@@ -104,12 +105,20 @@ export default async function Home({ params }) {
             <div className="studio-projects">
               <h3 className="kicker">{t.studioWork}</h3>
               <ul className="studio-list" role="list">
-                {studio.projects.map(({ title, url, image }) => (
+                {studio.projects.map(({ title, alternateName, url, image, cover, mobileCover, imageAlt }) => (
                   <li key={url}>
-                    <a className="text-link studio-link" href={url}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- A pre-sized thumbnail for the static export. */}
-                      <img src={image} alt="" width={264} height={165} loading="lazy" decoding="async" />
-                      <span>{title[locale]}</span>
+                    <a className="studio-link" href={url}>
+                      <span className="studio-link-label">
+                        <span className="studio-link-title">{title[locale]}</span>
+                        {alternateName && <span className="mono">({alternateName})</span>}
+                      </span>
+                      <picture>
+                        <source media="(max-width: 34rem)" srcSet={mobileCover}
+                          {...studioPreviewSizes.mobile} />
+                        <img src={cover} alt={imageAlt[locale]} {...studioPreviewSizes.desktop}
+                          srcSet={`${image} ${studioPreviewSizes.compact.width}w, ${cover} ${studioPreviewSizes.desktop.width}w`}
+                          sizes="min(30.4rem, 43vw)" loading="lazy" decoding="async" />
+                      </picture>
                     </a>
                   </li>
                 ))}

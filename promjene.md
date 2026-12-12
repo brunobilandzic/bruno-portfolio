@@ -15,3 +15,26 @@
 ## Commit message
 
 `Fix layout overflow on narrow screens`
+
+## 2026-12-12 — Osvježeni projekti Pogon Studija
+
+- Pogon Studio vodi izravno na `pogonstudio.hr`, a Vučna služba Deva na službenu domenu `vucnasluzbadeva.hr`. Prikazan je puni naziv Vučne službe Deva. Naziv demonstracijske stranice usklađen je s javnim izdanjem i lokaliziran kao „Instrukcije iz fizike” i „Physics Tutoring”.
+- Zamijenjene su dvije sličice od 264 × 165 px s prikazima aktualnih stranica. Deva prikazuje vozilo i novi slogan, a Fizika prikazuje kalkulator gravitacije i ponudu za osnovnu i srednju školu. Dodane su naslovne snimke od 960 × 600 px za Pogon Studio, Devu i Fiziku.
+- `npm run studio:refresh` iz javnih naslovnica generira WebP snimke. Čita iste adrese kao naslovnica portfolija, koristi Playwright i Sharp iz lokalnog Pogon Studija i zapisuje promijenjene datoteke nakon uspješnog snimanja. Opis naredbe i uvjeti za pokretanje dodani su u `README.md`.
+- Ponovljeno snimanje preskočilo je svih pet identičnih datoteka. Lint i produkcijski statički build prošli su. Provjereni su hrvatski i engleski prikaz u izvezenom HTML-u, svih šest detaljnih stranica, sitemap i izvezene naslovne slike. Demo poveznice FVTrackera, SpomenarAppa i VegMea vratile su HTTP 200.
+
+**Poruka za commit**
+
+```text
+refresh studio project previews
+```
+
+## 2026-12-12 — Jasnija poruka pri osvježavanju slika
+
+- Nakon uspješnog snimanja identičnih slika naredba `npm run studio:refresh` sada ispisuje `up to date` i broj provjerenih slika. Kad se sadržaj promijeni, ispisuje broj ažuriranih slika.
+
+**Poruka za commit**
+
+```text
+clarify studio refresh status
+```

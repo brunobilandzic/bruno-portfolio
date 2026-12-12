@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "studio:refresh": "node scripts/refresh-studio-previews.mjs"
   },
   "dependencies": {
     "geist": "1.9.2",

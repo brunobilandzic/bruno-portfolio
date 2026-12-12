@@ -64,14 +64,7 @@ export const repositories = [
   },
 ];
 
-export const studio = {
-  name: 'Pogon Studio',
-  url: 'https://www.pogonstudio.hr/',
-  projects: [
-    { title: 'Vučna služba', url: 'https://vucna-sluzba-deva.vercel.app/', image: '/studio/vucna-sluzba.webp' },
-    { title: 'Jana Fizika', url: 'https://instrukcije-iz-fizike.vercel.app/', image: '/studio/jana-fizika.webp' },
-  ],
-};
+export { studio } from './studio.mjs';
 
 export const copy = {
   en: {

@@ -105,11 +105,11 @@ export default async function Home({ params }) {
               <h3 className="kicker">{t.studioWork}</h3>
               <ul className="studio-list" role="list">
                 {studio.projects.map(({ title, url, image }) => (
-                  <li key={title}>
+                  <li key={url}>
                     <a className="text-link studio-link" href={url}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- A pre-sized thumbnail for the static export. */}
                       <img src={image} alt="" width={264} height={165} loading="lazy" decoding="async" />
-                      <span>{title}</span>
+                      <span>{title[locale]}</span>
                     </a>
                   </li>
                 ))}

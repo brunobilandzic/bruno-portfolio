@@ -35,6 +35,12 @@ Edit both `en` and `hr` entries, including their `seo` titles and descriptions, 
 
 Certificate captions and image paths are stored in `src/content/site.js`. The gallery loads the smaller WebP `preview` from `public/certificates/` and links to the original `image`. Project descriptions and implementation details draw from the supplied brief and the public [FVTracker](https://github.com/brunobilandzic/fvtracker), [SpomenarApp](https://github.com/brunobilandzic/spomenarapp), [Driving School](https://github.com/brunobilandzic/driving-school) and [VegMe](https://github.com/brunobilandzic/vegme) repositories.
 
+### Refresh Pogon Studio previews
+
+Run `npm run studio:refresh` after publishing updates to Pogon Studio, Vučna služba Deva or Physics Tutoring. It captures the current public homepages in headless Chrome and updates the WebPs in `public/studio/`. The command uses Playwright and Sharp from the existing sibling checkout `../pogon-studio`. Set `POGON_STUDIO_DIR` if that checkout lives elsewhere, or `STUDIO_CHROMIUM_CHANNEL` to use an installed Chromium channel such as `msedge`.
+
+Review the changed images before committing them. If a capture fails, the command keeps that project's last saved previews, reports the error and continues with the remaining sites. The static build uses the saved files and works offline.
+
 ### Contact form
 
 Both language versions send inquiries to `person.email` through FormSubmit. The visitor's email is used as the reply-to address. After deployment, submit a test inquiry from the public site and confirm the activation email in Outlook. Then send a second inquiry and verify delivery and reply-to. With JavaScript, the form shows submission status inline. Changing the recipient requires activating the form for the new inbox. [FormSubmit setup](https://formsubmit.co/)
